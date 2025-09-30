@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punctuation Pirates</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pirata One', cursive, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Pirata+One&display=swap');
+        
+        body {
+            background: linear-gradient(to bottom, #1a2980, #26d0ce);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid #8B4513;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 10px;
+            color: #FFD700;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            color: #FFA500;
+        }
+        
+        .game-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .player-info {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(139, 69, 19, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid #5D4037;
+        }
+        
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .player-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #FFD700;
+        }
+        
+        .player-turn {
+            padding: 5px 10px;
+            background: #ffcc00;
+            color: #000;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .player-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .stat {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #5D4037;
+        }
+        
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+        
+        .treasure-display {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            border: 1px solid #5D4037;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .treasure-display h3 {
+            text-align: center;
+            margin-bottom: 8px;
+            color: #FFD700;
+        }
+        
+        .treasure-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+        }
+        
+        .treasure-item {
+            font-size: 1.5rem;
+            padding: 2px;
+        }
+        
+        .game-board {
+            flex: 2;
+            min-width: 600px;
+            background: rgba(139, 69, 19, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            height: 500px;
+            border: 2px solid #5D4037;
+        }
+        
+        .ocean {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #1e90ff, #0077be);
+            z-index: -1;
+        }
+        
+        .waves {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 30%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="%230077be"/><path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="%230077be"/><path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="%230077be"/></svg>');
+            background-size: 1200px 100%;
+            animation: wave 10s linear infinite;
+        }
+        
+        @keyframes wave {
+            0% {
+                background-position-x: 0;
+            }
+            100% {
+                background-position-x: 1200px;
+            }
+        }
+        
+        .pirate-ships {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        .ship {
+            position: absolute;
+            width: 220px;
+            height: 140px;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+            z-index: 5;
+            filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.7));
+        }
+        
+        .ship.player1 {
+            top: 30%;
+            left: 20%;
+        }
+        
+        .ship.player2 {
+            top: 70%;
+            left: 80%;
+            transform: translate(-50%, -50%) scaleX(-1);
+        }
+        
+        .ship .health-bar {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+        
+        .ship .health-fill {
+            height: 100%;
+            background: linear-gradient(to right, #ff0000, #ffff00, #00ff00);
+            transition: width 0.3s ease;
+        }
+        
+        .ship-pirates {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        
+        .ship-pirate {
+            position: absolute;
+            width: 35px;
+            height: 50px;
+            z-index: 6;
+            animation: pirateDance 2s infinite alternate;
+            cursor: crosshair;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.5));
+        }
+        
+        @keyframes pirateDance {
+            0% {
+                transform: translateY(0) rotate(-2deg);
+            }
+            25% {
+                transform: translateY(-5px) rotate(2deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(-2deg);
+            }
+            75% {
+                transform: translateY(-5px) rotate(2deg);
+            }
+            100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+        }
+        
+        .cannonball {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+            z-index: 10;
+            pointer-events: none;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .question-area {
+            background: rgba(139, 69, 19, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid #5D4037;
+        }
+        
+        .timer {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #ffcc00;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px #000;
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #FFD700;
+        }
+        
+        .sentence {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #8B4513;
+            color: #FFF;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .punctuation-options {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .punctuation-btn {
+            padding: 12px 18px;
+            background: #ffcc00;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 50px;
+            font-weight: bold;
+            border: 2px solid #cc9900;
+            box-shadow: 0 4px 0 #cc9900;
+        }
+        
+        .punctuation-btn:hover {
+            background: #ffaa00;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #cc9900;
+        }
+        
+        .punctuation-btn.selected {
+            background: #ff6600;
+            color: white;
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #cc9900;
+        }
+        
+        .submit-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 12px 40px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border: 2px solid #c0392b;
+            box-shadow: 0 4px 0 #c0392b;
+        }
+        
+        .submit-btn:hover {
+            background: #c0392b;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #c0392b;
+        }
+        
+        .submit-btn:disabled {
+            background: #7f8c8d;
+            cursor: not-allowed;
+            transform: none;
+            border: 2px solid #6c7a7d;
+            box-shadow: 0 4px 0 #6c7a7d;
+        }
+        
+        .message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(139, 69, 19, 0.95);
+            padding: 30px 50px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 100;
+            display: none;
+            border: 3px solid #ffcc00;
+            min-width: 300px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.7);
+        }
+        
+        .message h2 {
+            margin-bottom: 15px;
+            color: #ffcc00;
+            font-size: 2rem;
+        }
+        
+        .message p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+        
+        .new-game-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border: 2px solid #27ae60;
+        }
+        
+        .new-game-btn:hover {
+            background: #27ae60;
+            transform: scale(1.05);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .control-btn {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border: 2px solid #2980b9;
+        }
+        
+        .control-btn:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+        
+        .splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+        
+        .splash h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+            text-shadow: 3px 3px 5px #000;
+        }
+        
+        .splash p {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.6;
+            color: #fff;
+        }
+        
+        .start-btn {
+            padding: 15px 40px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border: 2px solid #c0392b;
+            box-shadow: 0 4px 0 #c0392b;
+        }
+        
+        .start-btn:hover {
+            background: #c0392b;
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #c0392b;
+        }
+        
+        @media (max-width: 768px) {
+            .game-area {
+                flex-direction: column;
+            }
+            
+            .game-board, .player-info {
+                min-width: 100%;
+            }
+            
+            .game-board {
+                height: 300px;
+            }
+        }
+
+        /* Realistic ship and pirate graphics */
+        .ship-graphic {
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140"><path d="M10,100 L210,100 L200,130 L20,130 Z" fill="%238B4513" stroke="%235D4037" stroke-width="2"/><path d="M20,100 L200,100 L190,80 L30,80 Z" fill="%23A0522D" stroke="%235D4037" stroke-width="1"/><rect x="95" y="50" width="5" height="50" fill="%238B4513" stroke="%235D4037" stroke-width="1"/><rect x="120" y="40" width="5" height="60" fill="%238B4513" stroke="%235D4037" stroke-width="1"/><path d="M100,50 L130,40 L100,80 Z" fill="%23F5F5F5" stroke="%23333" stroke-width="1"/><path d="M125,40 L150,30 L125,70 Z" fill="%23F5F5F5" stroke="%23333" stroke-width="1"/><path d="M120,40 L120,30 L130,35 Z" fill="%23FF0000" stroke="%23CC0000" stroke-width="1"/><circle cx="50" cy="110" r="10" fill="%23333" stroke="%23000" stroke-width="1"/><circle cx="170" cy="110" r="10" fill="%23333" stroke="%23000" stroke-width="1"/><rect x="40" y="100" width="5" height="10" fill="%238B4513" stroke="%235D4037" stroke-width="1"/><rect x="175" y="100" width="5" height="10" fill="%238B4513" stroke="%235D4037" stroke-width="1"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .pirate-graphic {
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 50"><circle cx="17" cy="12" r="8" fill="%23FFD700" stroke="%23D4AF37" stroke-width="1"/><path d="M12,12 L22,12 L17,20 Z" fill="%23000" stroke="%23333" stroke-width="1"/><ellipse cx="17" cy="32" rx="7" ry="10" fill="%238B4513" stroke="%235D4037" stroke-width="1"/><path d="M10,32 L24,32 L22,45 L12,45 Z" fill="%238B4513" stroke="%235D4037" stroke-width="1"/><rect x="11" y="45" width="3" height="8" fill="%238B4513" stroke="%235D4037" stroke-width="1" transform="rotate(10, 12, 49)"/><rect x="21" y="45" width="3" height="8" fill="%238B4513" stroke="%235D4037" stroke-width="1" transform="rotate(-10, 22, 49)"/><path d="M12,7 L22,7 L24,2 L10,2 Z" fill="%23000" stroke="%23333" stroke-width="1"/><circle cx="15" cy="5" r="1.5" fill="%23FFF" stroke="%23333" stroke-width="0.5"/><circle cx="15" cy="5" r="0.7" fill="%23000"/><path d="M22,10 L27,7 L25,12 Z" fill="%23FF0000" stroke="%23CC0000" stroke-width="0.5"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="splash" id="splash">
+        <h1>Punctuation Pirates</h1>
+        <p>Welcome to the high seas of punctuation! Two players will battle to correctly place punctuation in sentences. Each correct answer lets you fire a cannon at your opponent's ship OR at the dancing pirates on their ship for extra rewards!</p>
+        <button class="start-btn" id="start-btn">Start Game</button>
+    </div>
+    
+    <div class="container" id="game-container" style="display: none;">
+        <header>
+            <h1>Punctuation Pirates</h1>
+            <p class="subtitle">Place punctuation correctly to find treasures and sink your opponent's ship! Learning made fun by Titan Business Pros LLC!</p>
+        </header>
+        
+        <div class="game-area">
+            <div class="player-info" id="player1-info">
+                <div class="player-header">
+                    <div class="player-name">Player 1</div>
+                    <div class="player-turn" id="player1-turn">Current Turn</div>
+                </div>
+                <div class="player-stats">
+                    <div class="stat">
+                        <div>Level</div>
+                        <div class="stat-value" id="p1-level">1</div>
+                    </div>
+                    <div class="stat">
+                        <div>Correct Answers</div>
+                        <div class="stat-value" id="p1-correct">0</div>
+                    </div>
+                    <div class="stat">
+                        <div>Ships</div>
+                        <div class="stat-value" id="p1-ships">1</div>
+                    </div>
+                    <div class="stat">
+                        <div>Cannons</div>
+                        <div class="stat-value" id="p1-cannons">1</div>
+                    </div>
+                    <div class="stat">
+                        <div>Treasures</div>
+                        <div class="stat-value" id="p1-treasures">0</div>
+                    </div>
+                    <div class="stat">
+                        <div>Damage</div>
+                        <div class="stat-value" id="p1-damage">1</div>
+                    </div>
+                </div>
+                <div class="treasure-display">
+                    <h3>Treasures Found</h3>
+                    <div class="treasure-list" id="p1-treasure-list"></div>
+                </div>
+            </div>
+            
+            <div class="game-board" id="game-board">
+                <div class="ocean">
+                    <div class="waves"></div>
+                </div>
+                <div class="pirate-ships">
+                    <div class="ship player1" data-player="1" id="ship1">
+                        <div class="ship-graphic"></div>
+                        <div class="ship-pirates" id="ship1-pirates"></div>
+                        <div class="health-bar">
+                            <div class="health-fill" id="health1" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="ship player2" data-player="2" id="ship2">
+                        <div class="ship-graphic"></div>
+                        <div class="ship-pirates" id="ship2-pirates"></div>
+                        <div class="health-bar">
+                            <div class="health-fill" id="health2" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="player-info" id="player2-info">
+                <div class="player-header">
+                    <div class="player-name">Player 2</div>
+                    <div class="player-turn" id="player2-turn">Waiting</div>
+                </div>
+                <div class="player-stats">
+                    <div class="stat">
+                        <div>Level</div>
+                        <div class="stat-value" id="p2-level">1</div>
+                    </div>
+                    <div class="stat">
+                        <div>Correct Answers</div>
+                        <div class="stat-value" id="p2-correct">0</div>
+                    </div>
+                    <div class="stat">
+                        <div>Ships</div>
+                        <div class="stat-value" id="p2-ships">1</div>
+                    </div>
+                    <div class="stat">
+                        <div>Cannons</div>
+                        <div class="stat-value" id="p2-cannons">1</div>
+                    </div>
+                    <div class="stat">
+                        <div>Treasures</div>
+                        <div class="stat-value" id="p2-treasures">0</div>
+                    </div>
+                    <div class="stat">
+                        <div>Damage</div>
+                        <div class="stat-value" id="p2-damage">1</div>
+                    </div>
+                </div>
+                <div class="treasure-display">
+                    <h3>Treasures Found</h3>
+                    <div class="treasure-list" id="p2-treasure-list"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="question-area">
+            <div class="timer" id="timer">Time: 20s</div>
+            <div class="question-text">Place the correct punctuation in the sentence:</div>
+            <div class="sentence" id="sentence">My favorite color is blue what is yours</div>
+            <div class="punctuation-options" id="punctuation-options">
+                <button class="punctuation-btn" data-punct=".">.</button>
+                <button class="punctuation-btn" data-punct="!">!</button>
+                <button class="punctuation-btn" data-punct="?">?</button>
+                <button class="punctuation-btn" data-punct=",">,</button>
+                <button class="punctuation-btn" data-punct=";">;</button>
+                <button class="punctuation-btn" data-punct=":">:</button>
+                <button class="punctuation-btn" data-punct='"'>"</button>
+                <button class="punctuation-btn" data-punct="'">'</button>
+            </div>
+            <button class="submit-btn" id="submit-btn" disabled>Submit Answer</button>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" id="save-btn">Save Game</button>
+            <button class="control-btn" id="load-btn">Load Game</button>
+            <button class="control-btn" id="new-game-btn">New Game</button>
+        </div>
+    </div>
+    
+    <div class="message" id="message">
+        <h2 id="message-title">Treasure Found!</h2>
+        <p id="message-text">You found a golden coin!</p>
+        <button class="new-game-btn" id="close-message">Continue</button>
+    </div>
+
+    <script>
+        // Game state
+        const gameState = {
+            currentPlayer: 1,
+            players: {
+                1: {
+                    level: 1,
+                    correctAnswers: 0,
+                    ships: 1,
+                    cannons: 1,
+                    treasures: 0,
+                    damage: 1,
+                    health: 15,
+                    pirates: [],
+                    foundTreasures: []
+                },
+                2: {
+                    level: 1,
+                    correctAnswers: 0,
+                    ships: 1,
+                    cannons: 1,
+                    treasures: 0,
+                    damage: 1,
+                    health: 15,
+                    pirates: [],
+                    foundTreasures: []
+                }
+            },
+            currentLevel: 1,
+            selectedPunctuation: null,
+            canShoot: false,
+            timer: 20,
+            timerInterval: null,
+            treasures: [
+                "💰", "💎", "👑", "🏆", "🔮", 
+                "💍", "📿", "🗝️", "🔑", "⚱️", 
+                "⚓", "🔫"
+            ],
+            questions: [
+                { sentence: "My favorite color is blue what is yours", answer: "?", position: 30 },
+                { sentence: "I love to read books they are so interesting", answer: ".", position: 19 },
+                { sentence: "What time is it I think its almost dinner time", answer: "?", position: 13 },
+                { sentence: "The cat sat on the mat it was very comfortable", answer: ".", position: 18 },
+                { sentence: "Can you help me with my homework its very difficult", answer: "?", position: 22 },
+                { sentence: "We went to the beach it was a sunny day", answer: ".", position: 22 },
+                { sentence: "Do you like pizza I love it", answer: "?", position: 15 },
+                { sentence: "She has three dogs two cats and a rabbit", answer: ",", position: 12 },
+                { sentence: "The movie was fantastic I want to see it again", answer: ".", position: 20 },
+                { sentence: "Where did you put my keys I cant find them", answer: "?", position: 22 },
+                { sentence: "My brother is tall my sister is short", answer: ",", position: 14 },
+                { sentence: "What a beautiful day it is", answer: "!", position: 18 },
+                { sentence: "I need to buy milk eggs and bread", answer: ",", position: 16 },
+                { sentence: "He said I will be there soon", answer: ":", position: 7 },
+                { sentence: "The weather is nice lets go for a walk", answer: ".", position: 18 },
+                { sentence: "I cant believe you did that", answer: "'", position: 2 },
+                { sentence: "She whispered I love you", answer: ":", position: 12 },
+                { sentence: "The store sells apples oranges and bananas", answer: ",", position: 17 },
+                { sentence: "Wow that was amazing", answer: "!", position: 4 },
+                { sentence: "Do you know where the library is", answer: "?", position: 28 },
+                { sentence: "My favorite subjects are math science and history", answer: ",", position: 25 },
+                { sentence: "He asked can I come too", answer: "?", position: 9 },
+                { sentence: "The dog barked loudly at the mailman", answer: ".", position: 32 },
+                { sentence: "I want to go to the park but its raining", answer: ",", position: 22 },
+                { sentence: "She exclaimed I won the lottery", answer: "!", position: 14 },
+                { sentence: "The teacher said homework is due tomorrow", answer: ":", position: 13 },
+                { sentence: "My friends names are Sarah Tom and Mike", answer: ",", position: 16 },
+                { sentence: "What is your favorite movie", answer: "?", position: 23 },
+                { sentence: "The baby cried all night long", answer: ".", position: 24 },
+                { sentence: "I enjoy swimming biking and hiking", answer: ",", position: 15 },
+                { sentence: "Can you please pass the salt", answer: "?", position: 24 },
+                { sentence: "The sun is shining brightly today", answer: ".", position: 29 },
+                { sentence: "My favorite colors are red blue and green", answer: ",", position: 23 },
+                { sentence: "What an incredible performance", answer: "!", position: 5 },
+                { sentence: "She said I'll be right back", answer: ":", position: 8 },
+                { sentence: "The car needs gas oil and water", answer: ",", position: 16 },
+                { sentence: "Do you want to play outside", answer: "?", position: 23 },
+                { sentence: "The children laughed and played", answer: ".", position: 26 },
+                { sentence: "I need to finish my homework then I can play", answer: ",", position: 25 },
+                { sentence: "Watch out for that car", answer: "!", position: 9 },
+                { sentence: "He shouted Fire in the building", answer: ":", position: 10 },
+                { sentence: "We visited France Italy and Spain", answer: ",", position: 15 },
+                { sentence: "Can I have a piece of cake", answer: "?", position: 23 },
+                { sentence: "The river flows gently through the valley", answer: ".", position: 35 },
+                { sentence: "I like to draw paint and sculpt", answer: ",", position: 15 },
+                { sentence: "What a surprise to see you here", answer: "!", position: 5 },
+                { sentence: "Mom said clean your room", answer: ":", position: 8 },
+                { sentence: "The basket contains apples pears and peaches", answer: ",", position: 22 },
+                { sentence: "Would you like some tea or coffee", answer: "?", position: 29 },
+                { sentence: "The stars twinkled in the night sky", answer: ".", position: 32 },
+                { sentence: "We need flour sugar and eggs for the cake", answer: ",", position: 14 },
+                { sentence: "Help I'm stuck", answer: "!", position: 5 },
+                { sentence: "The sign read No trespassing", answer: ":", position: 9 },
+                { sentence: "My hobbies include reading writing and gardening", answer: ",", position: 25 },
+                { sentence: "Are you coming to the party tonight", answer: "?", position: 32 },
+                { sentence: "The wind howled through the trees", answer: ".", position: 29 },
+                { sentence: "For breakfast I had cereal toast and juice", answer: ",", position: 25 },
+                { sentence: "Stop that right now", answer: "!", position: 5 },
+                { sentence: "The rule states No running in the halls", answer: ":", position: 11 },
+                { sentence: "We saw lions tigers and bears at the zoo", answer: ",", position: 14 },
+                { sentence: "Did you finish your chores", answer: "?", position: 23 },
+                { sentence: "The snow covered everything in white", answer: ".", position: 33 },
+                { sentence: "I play soccer basketball and tennis", answer: ",", position: 15 },
+                { sentence: "Congratulations you won first place", answer: "!", position: 15 },
+                { sentence: "The instructions say Mix well", answer: ":", position: 16 },
+                { sentence: "We need pencils pens and paper", answer: ",", position: 14 },
+                { sentence: "Have you ever been to Paris", answer: "?", position: 24 },
+                { sentence: "The moon was full and bright", answer: ".", position: 24 },
+                { sentence: "I enjoy cooking baking and grilling", answer: ",", position: 16 },
+                { sentence: "Look out for that falling rock", answer: "!", position: 9 },
+                { sentence: "The label warns Keep out of reach of children", answer: ":", position: 10 },
+                { sentence: "The team has players from Canada Mexico and Brazil", answer: ",", position: 30 },
+                { sentence: "Would you like to join us for dinner", answer: "?", position: 33 },
+                { sentence: "The flowers bloomed in the spring", answer: ".", position: 29 },
+                { sentence: "I can speak English Spanish and French", answer: ",", position: 20 },
+                { sentence: "Amazing you solved the puzzle", answer: "!", position: 8 },
+                { sentence: "The recipe calls for two cups of flour", answer: ":", position: 12 },
+                { sentence: "We visited museums parks and monuments", answer: ",", position: 17 },
+                { sentence: "Can you tell me the way to the station", answer: "?", position: 37 },
+                { sentence: "The birds sang sweetly in the morning", answer: ".", position: 34 },
+                { sentence: "I have visited Japan China and Korea", answer: ",", position: 19 },
+                { sentence: "Incredible you remembered my name", answer: "!", position: 10 },
+                { sentence: "The sign says Wet paint", answer: ":", position: 10 },
+                { sentence: "The box contains toys books and games", answer: ",", position: 19 },
+                { sentence: "Do you know how to solve this problem", answer: "?", position: 35 },
+                { sentence: "The leaves turned red and gold in autumn", answer: ".", position: 37 },
+                { sentence: "We need chairs tables and decorations", answer: ",", position: 15 },
+                { sentence: "Fantastic job on your presentation", answer: "!", position: 9 },
+                { sentence: "The message read Meet me at noon", answer: ":", position: 12 },
+                { sentence: "I like action comedy and drama movies", answer: ",", position: 15 },
+                { sentence: "Have you seen my glasses anywhere", answer: "?", position: 32 },
+                { sentence: "The waves crashed against the shore", answer: ".", position: 32 },
+                { sentence: "We ate sandwiches fruit and cookies", answer: ",", position: 16 },
+                { sentence: "Wonderful news about your promotion", answer: "!", position: 9 },
+                { sentence: "The note said Don't be late", answer: ":", position: 9 },
+                { sentence: "The garden has roses tulips and daisies", answer: ",", position: 21 },
+                { sentence: "Could you please help me with this", answer: "?", position: 32 },
+                { sentence: "The clock ticked loudly in the quiet room", answer: ".", position: 40 },
+                { sentence: "I enjoy jazz classical and rock music", answer: ",", position: 17 },
+                { sentence: "Perfect that's exactly what I needed", answer: "!", position: 7 },
+                { sentence: "The rule is No food in the library", answer: ":", position: 10 },
+                { sentence: "We saw deer rabbits and squirrels in the forest", answer: ",", position: 14 },
+                { sentence: "Would you like to try some of this cake", answer: "?", position: 38 },
+                { sentence: "The rain fell softly on the roof", answer: ".", position: 29 },
+                { sentence: "I can play piano guitar and drums", answer: ",", position: 18 },
+                { sentence: "Excellent work on that project", answer: "!", position: 8 },
+                { sentence: "The warning said High voltage", answer: ":", position: 12 },
+                { sentence: "The fruit bowl has apples bananas and oranges", answer: ",", position: 22 },
+                { sentence: "Can you explain how this works", answer: "?", position: 28 },
+                { sentence: "The fire crackled in the fireplace", answer: ".", position: 32 },
+                { sentence: "I've been to London Paris and Rome", answer: ",", position: 19 },
+                { sentence: "Terrific you got the answer right", answer: "!", position: 8 },
+                { sentence: "The label indicates Fragile handle with care", answer: ":", position: 13 },
+                { sentence: "We need plates cups and napkins for the party", answer: ",", position: 14 },
+                { sentence: "Do you understand how to do this", answer: "?", position: 31 },
+                { sentence: "The children built a sandcastle on the beach", answer: ".", position: 41 },
+                { sentence: "I like summer winter and spring", answer: ",", position: 14 },
+                { sentence: "Marvelous you've improved so much", answer: "!", position: 9 },
+                { sentence: "The instructions state Insert tab A into slot B", answer: ":", position: 17 },
+                { sentence: "The salad contains lettuce tomatoes and cucumbers", answer: ",", position: 23 },
+                { sentence: "Would you like to come with us", answer: "?", position: 28 },
+                { sentence: "The train arrived at the station on time", answer: ".", position: 38 },
+                { sentence: "I can swim run and jump", answer: ",", position: 11 },
+                { sentence: "Splendid you completed the challenge", answer: "!", position: 9 },
+                { sentence: "The sign proclaims Grand opening", answer: ":", position: 12 },
+                { sentence: "We saw eagles hawks and owls", answer: ",", position: 12 },
+                { sentence: "Can you show me how to get there", answer: "?", position: 31 },
+                { sentence: "The river meandered through the countryside", answer: ".", position: 39 },
+                { sentence: "I enjoy reading writing and arithmetic", answer: ",", position: 18 },
+                { sentence: "Magnificent you've outdone yourself", answer: "!", position: 11 },
+                { sentence: "The package says This side up", answer: ":", position: 13 },
+                { sentence: "We need volunteers for cleaning cooking and setup", answer: ",", position: 22 },
+                { sentence: "Do you want to learn how to play chess", answer: "?", position: 36 },
+                { sentence: "The sun set behind the mountains", answer: ".", position: 28 },
+                { sentence: "I've read novels poems and plays", answer: ",", position: 16 },
+                { sentence: "Outstanding performance today", answer: "!", position: 11 },
+                { sentence: "The menu offers pizza pasta and salad", answer: ":", position: 12 },
+                { sentence: "We visited castles palaces and museums", answer: ",", position: 18 },
+                { sentence: "Would you like to try again", answer: "?", position: 25 },
+                { sentence: "The fog rolled in from the sea", answer: ".", position: 27 },
+                { sentence: "I can draw paint and sculpt", answer: ",", position: 13 },
+                { sentence: "Phenomenal you broke the record", answer: "!", position: 10 },
+                { sentence: "The ticket says Admission one person", answer: ":", position: 12 },
+                { sentence: "We need red blue and green paint", answer: ",", position: 12 },
+                { sentence: "Can you tell me what time it is", answer: "?", position: 29 },
+                { sentence: "The butterfly landed on the flower", answer: ".", position: 32 },
+                { sentence: "I like dogs cats and birds", answer: ",", position: 11 },
+                { sentence: "Brilliant idea for solving that problem", answer: "!", position: 9 },
+                { sentence: "The map shows You are here", answer: ":", position: 11 },
+                { sentence: "We saw whales dolphins and seals", answer: ",", position: 13 },
+                { sentence: "Would you like some more water", answer: "?", position: 28 },
+                { sentence: "The clouds drifted across the sky", answer: ".", position: 30 },
+                { sentence: "I've tried skiing skating and snowboarding", answer: ",", position: 18 },
+                { sentence: "Spectacular view from up here", answer: "!", position: 10 },
+                { sentence: "The recipe begins Preheat the oven", answer: ":", position: 13 },
+                { sentence: "We need hammers nails and screws", answer: ",", position: 13 },
+                { sentence: "Can you repeat what you just said", answer: "?", position: 30 },
+                { sentence: "The leaves rustled in the breeze", answer: ".", position: 29 },
+                { sentence: "I enjoy comedy drama and horror films", answer: ",", position: 15 },
+                { sentence: "Impressive you finished so quickly", answer: "!", position: 10 },
+                { sentence: "The notice reads Meeting canceled", answer: ":", position: 12 },
+                { sentence: "We bought milk bread and eggs", answer: ",", position: 12 },
+                { sentence: "Do you know who wrote this book", answer: "?", position: 30 },
+                { sentence: "The candle flickered in the dark", answer: ".", position: 29 },
+                { sentence: "I can sing dance and act", answer: ",", position: 11 },
+                { sentence: "Superb quality in your work", answer: "!", position: 6 },
+                { sentence: "The label warns Contains nuts", answer: ":", position: 11 },
+                { sentence: "We saw monkeys giraffes and zebras", answer: ",", position: 13 },
+                { sentence: "Would you like to see my collection", answer: "?", position: 34 },
+                { sentence: "The icicles hung from the roof", answer: ".", position: 27 },
+                { sentence: "I've studied math science and history", answer: ",", position: 19 },
+                { sentence: "Exceptional talent you have there", answer: "!", position: 10 },
+                { sentence: "The sign indicates Emergency exit", answer: ":", position: 12 },
+                { sentence: "We need onions carrots and celery", answer: ",", position: 13 },
+                { sentence: "Can you help me carry these boxes", answer: "?", position: 31 },
+                { sentence: "The rainbow appeared after the storm", answer: ".", position: 33 },
+                { sentence: "I like chocolate vanilla and strawberry", answer: ",", position: 17 },
+                { sentence: "Remarkable how you figured that out", answer: "!", position: 10 },
+                { sentence: "The instructions say Shake well before use", answer: ":", position: 16 },
+                { sentence: "We visited temples shrines and pagodas", answer: ",", position: 18 },
+                { sentence: "Would you like to join our team", answer: "?", position: 29 },
+                { sentence: "The comet streaked across the night sky", answer: ".", position: 36 },
+                { sentence: "I can code design and test software", answer: ",", position: 14 },
+                { sentence: "Astounding you guessed correctly", answer: "!", position: 10 },
+                { sentence: "The package contains Handle with care", answer: ":", position: 14 },
+                { sentence: "We need wood metal and plastic", answer: ",", position: 11 },
+                { sentence: "Can you tell me why the sky is blue", answer: "?", position: 33 },
+                { sentence: "The volcano erupted with tremendous force", answer: ".", position: 38 },
+                { sentence: "I enjoy hiking camping and fishing", answer: ",", position: 16 },
+                { sentence: "Extraordinary achievement for someone your age", answer: "!", position: 13 },
+                { sentence: "The sign says Beware of dog", answer: ":", position: 10 },
+                { sentence: "We saw penguins seals and polar bears", answer: ",", position: 14 },
+                { sentence: "Would you like to hear a story", answer: "?", position: 29 },
+                { sentence: "The meteor shower lit up the sky", answer: ".", position: 30 },
+                { sentence: "I've visited beaches mountains and deserts", answer: ",", position: 20 },
+                { sentence: "Incredible you remembered all those details", answer: "!", position: 10 },
+                { sentence: "The label reads Refrigerate after opening", answer: ":", position: 12 },
+                { sentence: "We need pencils erasers and sharpeners", answer: ",", position: 15 },
+                { sentence: "Can you explain what happened", answer: "?", position: 26 },
+                { sentence: "The northern lights danced in the sky", answer: ".", position: 33 },
+                { sentence: "I like rock paper scissors", answer: ",", position: 10 },
+                { sentence: "Marvelous you've mastered the technique", answer: "!", position: 9 },
+                { sentence: "The instructions state Remove carefully", answer: ":", position: 16 },
+                { sentence: "We saw cacti tumbleweeds and roadrunners", answer: ",", position: 14 },
+                { sentence: "Would you like to try a different approach", answer: "?", position: 40 },
+                { sentence: "The geyser erupted at regular intervals", answer: ".", position: 36 },
+                { sentence: "I enjoy chess checkers and backgammon", answer: ",", position: 16 },
+                { sentence: "Phenomenal you solved it in record time", answer: "!", position: 10 },
+                { sentence: "The sign indicates No swimming", answer: ":", position: 12 },
+                { sentence: "We need fabric thread and needles", answer: ",", position: 13 },
+                { sentence: "Can you show me where it hurts", answer: "?", position: 28 },
+                { sentence: "The avalanche covered the mountain path", answer: ".", position: 37 },
+                { sentence: "I've tried surfing kayaking and canoeing", answer: ",", position: 18 },
+                { sentence: "Exceptional work on that difficult problem", answer: "!", position: 11 },
+                { sentence: "The warning says High risk area", answer: ":", position: 12 },
+                { sentence: "We saw volcanoes geysers and hot springs", answer: ",", position: 16 },
+                { sentence: "Would you like to learn a new language", answer: "?", position: 37 },
+                { sentence: "The tornado touched down near the town", answer: ".", position: 35 },
+                { sentence: "I enjoy photography painting and sculpture", answer: ",", position: 19 },
+                { sentence: "Remarkable how quickly you learned that", answer: "!", position: 10 },
+                { sentence: "The label states For external use only", answer: ":", position: 12 },
+                { sentence: "We need bricks mortar and tools", answer: ",", position: 12 },
+                { sentence: "Can you tell me how old you are", answer: "?", position: 29 },
+                { sentence: "The hurricane caused widespread damage", answer: ".", position: 35 },
+                { sentence: "I like action adventure and fantasy games", answer: ",", position: 17 },
+                { sentence: "Astounding you predicted the outcome", answer: "!", position: 10 },
+                { sentence: "The sign reads Authorized personnel only", answer: ":", position: 12 },
+                { sentence: "We saw waterfalls canyons and cliffs", answer: ",", position: 15 },
+                { sentence: "Would you like to share your thoughts", answer: "?", position: 35 },
+                { sentence: "The earthquake shook the entire city", answer: ".", position: 33 },
+                { sentence: "I've studied English French and German", answer: ",", position: 18 },
+                { sentence: "Extraordinary precision in your work", answer: "!", position: 11 },
+                { sentence: "The instructions say Do not immerse in water", answer: ":", position: 16 },
+                { sentence: "We need seeds soil and pots", answer: ",", position: 10 },
+                { sentence: "Can you help me understand this concept", answer: "?", position: 36 },
+                { sentence: "The tsunami warning was issued promptly", answer: ".", position: 35 },
+                { sentence: "I enjoy cycling running and swimming", answer: ",", position: 16 },
+                { sentence: "Incredible you remembered every detail", answer: "!", position: 10 },
+                { sentence: "The label cautions Flammable material", answer: ":", position: 13 },
+                { sentence: "We saw icebergs glaciers and fjords", answer: ",", position: 14 },
+                { sentence: "Would you like to participate in the study", answer: "?", position: 41 },
+                { sentence: "The blizzard made travel impossible", answer: ".", position: 33 },
+                { sentence: "I like mystery science fiction and fantasy", answer: ",", position: 19 },
+                { sentence: "Marvelous you've exceeded expectations", answer: "!", position: 9 },
+                { sentence: "The sign states No photography allowed", answer: ":", position: 12 },
+                { sentence: "We need yarn knitting needles and patterns", answer: ",", position: 16 },
+                { sentence: "Can you explain why this is important", answer: "?", position: 34 },
+                { sentence: "The drought affected the entire region", answer: ".", position: 35 },
+                { sentence: "I've visited forests wetlands and prairies", answer: ",", position: 20 },
+                { sentence: "Phenomenal you've made great progress", answer: "!", position: 10 },
+                { sentence: "The warning indicates Slippery when wet", answer: ":", position: 14 },
+                { sentence: "We saw coral reefs tropical fish and sea turtles", answer: ",", position: 18 },
+                { sentence: "Would you like to contribute to the discussion", answer: "?", position: 44 },
+                { sentence: "The flood waters receded slowly", answer: ".", position: 29 },
+                { sentence: "I enjoy gardening landscaping and farming", answer: ",", position: 19 },
+                { sentence: "Exceptional creativity in your solution", answer: "!", position: 11 },
+                { sentence: "The label reads Keep in a cool dry place", answer: ":", position: 12 },
+                { sentence: "We need clay glaze and a kiln", answer: ",", position: 11 },
+                { sentence: "Can you tell me when the store opens", answer: "?", position: 33 },
+                { sentence: "The wildfire spread rapidly through the forest", answer: ".", position: 41 },
+                { sentence: "I like classical jazz and blues music", answer: ",", position: 16 },
+                { sentence: "Remarkable insight into the problem", answer: "!", position: 10 },
+                { sentence: "The sign says Watch your step", answer: ":", position: 10 },
+                { sentence: "We saw stalactites stalagmites and columns", answer: ",", position: 18 },
+                { sentence: "Would you like to try something new", answer: "?", position: 33 },
+                { sentence: "The sandstorm reduced visibility to zero", answer: ".", position: 38 },
+                { sentence: "I've studied biology chemistry and physics", answer: ",", position: 19 },
+                { sentence: "Astounding you've uncovered the truth", answer: "!", position: 10 },
+                { sentence: "The instructions state Use in well-ventilated area", answer: ":", position: 16 },
+                { sentence: "We need brushes paint and canvases", answer: ",", position: 13 },
+                { sentence: "Can you help me find my way back", answer: "?", position: 31 },
+                { sentence: "The hailstorm damaged cars and roofs", answer: ".", position: 33 },
+                { sentence: "I enjoy cooking baking and grilling", answer: ",", position: 16 },
+                { sentence: "Extraordinary dedication to your craft", answer: "!", position: 11 },
+                { sentence: "The label warns Do not eat", answer: ":", position: 11 },
+                { sentence: "We saw canyons mesas and buttes", answer: ",", position: 13 },
+                { sentence: "Would you like to explore this further", answer: "?", position: 36 },
+                { sentence: "The thunderstorm lasted all night", answer: ".", position: 29 },
+                { sentence: "I like rock classical and electronic music", answer: ",", position: 17 },
+                { sentence: "Incredible you've solved the mystery", answer: "!", position: 10 },
+                { sentence: "The sign indicates Falling rocks", answer: ":", position: 12 },
+                { sentence: "We need wood glue and clamps", answer: ",", position: 10 },
+                { sentence: "Can you tell me where the restroom is", answer: "?", position: 34 },
+                { sentence: "The frost covered the grass in white", answer: ".", position: 33 },
+                { sentence: "I've visited cities towns and villages", answer: ",", position: 18 },
+                { sentence: "Marvelous you've accomplished so much", answer: "!", position: 9 },
+                { sentence: "The instructions say Allow to cool completely", answer: ":", position: 16 },
+                { sentence: "We saw rivers lakes and streams", answer: ",", position: 12 },
+                { sentence: "Would you like to take a break", answer: "?", position: 28 },
+                { sentence: "The heatwave broke all temperature records", answer: ".", position: 39 },
+                { sentence: "I enjoy reading mysteries thrillers and romances", answer: ",", position: 21 },
+                { sentence: "Phenomenal you've reached your goal", answer: "!", position: 10 },
+                { sentence: "The label states Not for human consumption", answer: ":", position: 14 },
+                { sentence: "We need screws bolts and nuts", answer: ",", position: 11 },
+                { sentence: "Can you help me lift this heavy box", answer: "?", position: 32 },
+                { sentence: "The cold snap froze the pond solid", answer: ".", position: 31 },
+                { sentence: "I like documentaries comedies and dramas", answer: ",", position: 17 },
+                { sentence: "Exceptional perseverance in the face of challenges", answer: "!", position: 14 },
+                { sentence: "The sign reads Do not disturb", answer: ":", position: 11 },
+                { sentence: "We saw mountains valleys and plains", answer: ",", position: 14 },
+                { sentence: "Would you like to continue tomorrow", answer: "?", position: 33 },
+                { sentence: "The monsoon rains flooded the streets", answer: ".", position: 35 },
+                { sentence: "I've studied art music and literature", answer: ",", position: 17 },
+                { sentence: "Remarkable growth in your abilities", answer: "!", position: 10 },
+                { sentence: "The warning says Caution hot surface", answer: ":", position: 12 },
+                { sentence: "We need paper ink and stamps", answer: ",", position: 11 },
+                { sentence: "Can you tell me how this machine works", answer: "?", position: 35 },
+                { sentence: "The typhoon caused massive power outages", answer: ".", position: 38 },
+                { sentence: "I enjoy swimming diving and snorkeling", answer: ",", position: 17 },
+                { sentence: "Astounding you've overcome every obstacle", answer: "!", position: 11 },
+                { sentence: "The label indicates Radioactive material", answer: ":", position: 14 },
+                { sentence: "We saw islands atolls and reefs", answer: ",", position: 12 },
+                { sentence: "Would you like to be partners", answer: "?", position: 28 },
+                { sentence: "The ice storm made roads treacherous", answer: ".", position: 34 },
+                { sentence: "I like pop rock and country music", answer: ",", position: 14 },
+                { sentence: "Extraordinary teamwork on this project", answer: "!", position: 11 },
+                { sentence: "The sign states No parking anytime", answer: ":", position: 12 },
+                { sentence: "We need flour yeast and salt", answer: ",", position: 11 },
+                { sentence: "Can you help me solve this puzzle", answer: "?", position: 31 },
+                { sentence: "The drought persisted for months", answer: ".", position: 29 },
+                { sentence: "I've visited museums galleries and exhibitions", answer: ",", position: 20 },
+                { sentence: "Incredible you've mastered all the skills", answer: "!", position: 11 },
+                { sentence: "The instructions read Insert battery here", answer: ":", position: 16 },
+                { sentence: "We saw canyons gorges and ravines", answer: ",", position: 14 },
+                { sentence: "Would you like to practice together", answer: "?", position: 34 },
+                { sentence: "The heat made everyone seek shade", answer: ".", position: 32 },
+                { sentence: "I enjoy hiking climbing and exploring", answer: ",", position: 16 },
+                { sentence: "Marvelous you've completed the course", answer: "!", position: 9 },
+                { sentence: "The label warns Toxic if swallowed", answer: ":", position: 12 },
+                { sentence: "We saw volcanoes craters and calderas", answer: ",", position: 16 },
+                { sentence: "Can you tell me what your favorite color is", answer: "?", position: 40 },
+                { sentence: "The cold front brought snow and ice", answer: ".", position: 33 },
+                { sentence: "I like suspense horror and comedy films", answer: ",", position: 17 },
+                { sentence: "Phenomenal you've achieved perfection", answer: "!", position: 10 },
+                { sentence: "The sign indicates Deep water", answer: ":", position: 11 },
+                { sentence: "We need thread needles and fabric", answer: ",", position: 12 },
+                { sentence: "Would you like to learn more about this", answer: "?", position: 38 },
+                { sentence: "The warm spell melted all the snow", answer: ".", position: 32 },
+                { sentence: "I've studied geography history and civics", answer: ",", position: 19 },
+                { sentence: "Exceptional talent in this area", answer: "!", position: 8 },
+                { sentence: "The instructions state Close tightly after use", answer: ":", position: 16 },
+                { sentence: "We saw hills mounds and knolls", answer: ",", position: 12 },
+                { sentence: "Can you help me with this difficult task", answer: "?", position: 37 },
+                { sentence: "The humidity made the air feel heavy", answer: ".", position: 35 },
+                { sentence: "I enjoy sketching painting and drawing", answer: ",", position: 17 },
+                { sentence: "Remarkable consistency in your performance", answer: "!", position: 12 },
+                { sentence: "The label reads For ornamental purposes only", answer: ":", position: 16 },
+                { sentence: "We saw bays coves and inlets", answer: ",", position: 11 },
+                { sentence: "Would you like to be the team leader", answer: "?", position: 35 },
+                { sentence: "The breeze rustled the leaves gently", answer: ".", position: 33 },
+                { sentence: "I like soul funk and disco music", answer: ",", position: 14 },
+                { sentence: "Astounding you've set a new standard", answer: "!", position: 10 },
+                { sentence: "The sign says No lifeguard on duty", answer: ":", position: 12 },
+                { sentence: "We need spices herbs and seasonings", answer: ",", position: 14 },
+                { sentence: "Can you tell me who your hero is", answer: "?", position: 30 },
+                { sentence: "The fog made driving dangerous", answer: ".", position: 27 },
+                { sentence: "I've visited parks reserves and sanctuaries", answer: ",", position: 20 },
+                { sentence: "Incredible you've inspired everyone", answer: "!", position: 10 },
+                { sentence: "The warning indicates Strong currents", answer: ":", position: 13 },
+                { sentence: "We saw peninsulas capes and points", answer: ",", position: 14 },
+                { sentence: "Would you like to share your experience", answer: "?", position: 37 },
+                { sentence: "The sunshine warmed the cold ground", answer: ".", position: 32 },
+                { sentence: "I enjoy writing poetry and stories", answer: ",", position: 15 },
+                { sentence: "Marvelous you've made a difference", answer: "!", position: 9 },
+                { sentence: "The label states Not a toy", answer: ":", position: 10 },
+                { sentence: "We saw cliffs bluffs and escarpments", answer: ",", position: 15 },
+                { sentence: "Can you help me improve my skills", answer: "?", position: 31 },
+                { sentence: "The wind scattered the leaves everywhere", answer: ".", position: 37 },
+                { sentence: "I like reggae hip hop and rap music", answer: ",", position: 15 },
+                { sentence: "Phenomenal you've exceeded all expectations", answer: "!", position: 11 },
+                { sentence: "The sign reads Quiet zone", answer: ":", position: 9 },
+                { sentence: "We need vegetables fruits and grains", answer: ",", position: 14 },
+                { sentence: "Would you like to try a different method", answer: "?", position: 38 },
+                { sentence: "The rain nourished the thirsty plants", answer: ".", position: 35 },
+                { sentence: "I've studied mathematics statistics and calculus", answer: ",", position: 22 },
+                { sentence: "Exceptional courage in facing that challenge", answer: "!", position: 12 },
+                { sentence: "The instructions say Store in original container", answer: ":", position: 16 },
+                { sentence: "We saw dunes ridges and crests", answer: ",", position: 12 },
+                { sentence: "Can you tell me what makes you happy", answer: "?", position: 34 },
+                { sentence: "The snow created a winter wonderland", answer: ".", position: 34 },
+                { sentence: "I enjoy composing arranging and performing music", answer: ",", position: 20 },
+                { sentence: "Remarkable resilience in difficult times", answer: "!", position: 11 },
+                { sentence: "The label warns Choking hazard", answer: ":", position: 11 },
+                { sentence: "We saw plateaus mesas and buttes", answer: ",", position: 13 },
+                { sentence: "Would you like to take on more responsibility", answer: "?", position: 43 },
+                { sentence: "The ice reflected the moonlight beautifully", answer: ".", position: 38 },
+                { sentence: "I like folk country and blues music", answer: ",", position: 15 },
+                { sentence: "Astounding you've transformed the situation", answer: "!", position: 11 },
+                { sentence: "The sign indicates No entry", answer: ":", position: 10 },
+                { sentence: "We need meat poultry and fish", answer: ",", position: 12 },
+                { sentence: "Can you help me organize this event", answer: "?", position: 33 },
+                { sentence: "The dew covered the grass in the morning", answer: ".", position: 37 },
+                { sentence: "I've visited monuments memorials and landmarks", answer: ",", position: 20 },
+                { sentence: "Incredible you've created something amazing", answer: "!", position: 11 },
+                { sentence: "The warning says High voltage danger", answer: ":", position: 13 },
+                { sentence: "We saw forests woods and groves", answer: ",", position: 13 },
+                { sentence: "Would you like to lead the discussion", answer: "?", position: 35 },
+                { sentence: "The sun rose over the horizon", answer: ".", position: 25 },
+                { sentence: "I enjoy acting directing and producing", answer: ",", position: 16 },
+                { sentence: "Marvelous you've reached the pinnacle", answer: "!", position: 9 },
+                { sentence: "The label states For professional use only", answer: ":", position: 16 },
+                { sentence: "We saw jungles rainforests and swamps", answer: ",", position: 15 },
+                { sentence: "Can you tell me about your dreams", answer: "?", position: 31 },
+                { sentence: "The moonlight illuminated the path", answer: ".", position: 31 },
+                { sentence: "I like electronic dance and techno music", answer: ",", position: 17 },
+                { sentence: "Phenomenal you've achieved the impossible", answer: "!", position: 11 },
+                { sentence: "The sign reads Employees only", answer: ":", position: 11 },
+                { sentence: "We need dairy products eggs and cheese", answer: ",", position: 16 },
+                { sentence: "Would you like to explore new possibilities", answer: "?", position: 41 },
+                { sentence: "The stars guided travelers for centuries", answer: ".", position: 37 },
+                { sentence: "I've studied psychology sociology and anthropology", answer: ",", position: 22 },
+                { sentence: "Exceptional wisdom in your decisions", answer: "!", position: 10 },
+                { sentence: "The instructions indicate Remove before flight", answer: ":", position: 16 },
+                { sentence: "We saw savannas grasslands and prairies", answer: ",", position: 16 },
+                { sentence: "Can you help me understand this better", answer: "?", position: 35 },
+                { sentence: "The comet will return in seventy-six years", answer: ".", position: 39 },
+                { sentence: "I enjoy designing building and creating", answer: ",", position: 17 },
+                { sentence: "Remarkable clarity in your thinking", answer: "!", position: 10 },
+                { sentence: "The label warns May cause drowsiness", answer: ":", position: 13 },
+                { sentence: "We saw deserts wastelands and badlands", answer: ",", position: 15 },
+                { sentence: "Would you like to make a difference", answer: "?", position: 33 },
+                { sentence: "The universe continues to expand", answer: ".", position: 30 },
+                { sentence: "I like jazz fusion and progressive rock", answer: ",", position: 16 },
+                { sentence: "Astounding you've discovered something new", answer: "!", position: 11 },
+                { sentence: "The sign states No smoking", answer: ":", position: 10 },
+                { sentence: "We need tools equipment and supplies", answer: ",", position: 14 },
+                { sentence: "Can you tell me how you feel about this", answer: "?", position: 36 },
+                { sentence: "The galaxy contains billions of stars", answer: ".", position: 35 },
+                { sentence: "I've visited historical sites and ruins", answer: ",", position: 18 },
+                { sentence: "Incredible you've changed everything", answer: "!", position: 10 },
+                { sentence: "The warning indicates Biohazard", answer: ":", position: 11 },
+                { sentence: "We saw tundra permafrost and ice fields", answer: ",", position: 16 },
+                { sentence: "Would you like to create something together", answer: "?", position: 40 },
+                { sentence: "The planets orbit the sun", answer: ".", position: 22 },
+                { sentence: "I enjoy inventing innovating and experimenting", answer: ",", position: 19 },
+                { sentence: "Marvelous you've started a revolution", answer: "!", position: 9 },
+                { sentence: "The label reads Experimental use only", answer: ":", position: 14 },
+                { sentence: "We saw archipelagos chains and groups of islands", answer: ",", position: 20 },
+                { sentence: "Can you help me build this structure", answer: "?", position: 34 },
+                { sentence: "The black hole's gravity is immense", answer: ".", position: 33 },
+                { sentence: "I like ambient trance and chillout music", answer: ",", position: 17 },
+                { sentence: "Phenomenal you've redefined what's possible", answer: "!", position: 11 },
+                { sentence: "The sign says No admittance", answer: ":", position: 10 },
+                { sentence: "We need ingredients components and elements", answer: ",", position: 17 },
+                { sentence: "Would you like to change the world", answer: "?", position: 32 },
+                { sentence: "The nebula glowed with colorful light", answer: ".", position: 35 },
+                { sentence: "I've studied philosophy theology and ethics", answer: ",", position: 19 },
+                { sentence: "Exceptional vision for the future", answer: "!", position: 10 },
+                { sentence: "The instructions state Keep away from children", answer: ":", position: 16 },
+                { sentence: "We saw continents countries and regions", answer: ",", position: 16 },
+                { sentence: "Can you tell me what you believe in", answer: "?", position: 33 },
+                { sentence: "The supernova outshone the entire galaxy", answer: ".", position: 38 },
+                { sentence: "I enjoy programming coding and developing", answer: ",", position: 17 },
+                { sentence: "Remarkable foresight in your planning", answer: "!", position: 10 },
+                { sentence: "The label warns Corrosive material", answer: ":", position: 12 },
+                { sentence: "We saw cities states and nations", answer: ",", position: 13 },
+                { sentence: "Would you like to leave a legacy", answer: "?", position: 30 },
+                { sentence: "The quasar emitted powerful radio waves", answer: ".", position: 36 },
+                { sentence: "I like house dubstep and drum and bass music", answer: ",", position: 18 },
+                { sentence: "Astounding you've achieved immortality", answer: "!", position: 10 },
+                { sentence: "The sign indicates Radiation area", answer: ":", position: 12 },
+                { sentence: "We need parts pieces and fragments", answer: ",", position: 13 },
+                { sentence: "Can you help me solve this mystery", answer: "?", position: 32 },
+                { sentence: "The pulsar rotates at incredible speed", answer: ".", position: 34 },
+                { sentence: "I've visited every continent except Antarctica", answer: ",", position: 22 },
+                { sentence: "Incredible you've seen it all", answer: "!", position: 8 },
+                { sentence: "The warning says Explosive material", answer: ":", position: 12 },
+                { sentence: "We saw villages hamlets and towns", answer: ",", position: 13 },
+                { sentence: "Would you like to make history", answer: "?", position: 28 },
+                { sentence: "The white dwarf slowly cooled over eons", answer: ".", position: 37 },
+                { sentence: "I enjoy all types of music", answer: ".", position: 24 },
+                { sentence: "Marvelous you've completed the journey", answer: "!", position: 9 },
+                { sentence: "The label states Classified information", answer: ":", position: 14 },
+                { sentence: "We need everything nothing and something", answer: ",", position: 16 },
+                { sentence: "Can you tell me the meaning of life", answer: "?", position: 33 },
+                { sentence: "The universe began with a big bang", answer: ".", position: 32 },
+                { sentence: "I've done it all seen it all been everywhere", answer: ",", position: 19 },
+                { sentence: "Phenomenal you are the punctuation pirate champion", answer: "!", position: 11 }
+            ]
+        };
+
+        // DOM elements
+        const splashElement = document.getElementById('splash');
+        const gameContainer = document.getElementById('game-container');
+        const startBtn = document.getElementById('start-btn');
+        const sentenceElement = document.getElementById('sentence');
+        const punctuationOptions = document.getElementById('punctuation-options');
+        const submitBtn = document.getElementById('submit-btn');
+        const playerTurnElements = document.querySelectorAll('.player-turn');
+        const messageElement = document.getElementById('message');
+        const messageTitle = document.getElementById('message-title');
+        const messageText = document.getElementById('message-text');
+        const closeMessageBtn = document.getElementById('close-message');
+        const saveBtn = document.getElementById('save-btn');
+        const loadBtn = document.getElementById('load-btn');
+        const newGameBtn = document.getElementById('new-game-btn');
+        const gameBoard = document.getElementById('game-board');
+        const timerElement = document.getElementById('timer');
+        const ship1PiratesElement = document.getElementById('ship1-pirates');
+        const ship2PiratesElement = document.getElementById('ship2-pirates');
+        const p1TreasureList = document.getElementById('p1-treasure-list');
+        const p2TreasureList = document.getElementById('p2-treasure-list');
+
+        // Player stat elements
+        const p1Level = document.getElementById('p1-level');
+        const p1Correct = document.getElementById('p1-correct');
+        const p1Ships = document.getElementById('p1-ships');
+        const p1Cannons = document.getElementById('p1-cannons');
+        const p1Treasures = document.getElementById('p1-treasures');
+        const p1Damage = document.getElementById('p1-damage');
+        const p2Level = document.getElementById('p2-level');
+        const p2Correct = document.getElementById('p2-correct');
+        const p2Ships = document.getElementById('p2-ships');
+        const p2Cannons = document.getElementById('p2-cannons');
+        const p2Treasures = document.getElementById('p2-treasures');
+        const p2Damage = document.getElementById('p2-damage');
+        const health1 = document.getElementById('health1');
+        const health2 = document.getElementById('health2');
+
+        // Initialize the game
+        function initGame() {
+            createShipPirates();
+            updateUI();
+            loadQuestion();
+            startTimer();
+            
+            // Event listeners
+            punctuationOptions.querySelectorAll('.punctuation-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.punctuation-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    gameState.selectedPunctuation = btn.getAttribute('data-punct');
+                    submitBtn.disabled = false;
+                });
+            });
+            
+            submitBtn.addEventListener('click', checkAnswer);
+            closeMessageBtn.addEventListener('click', () => {
+                messageElement.style.display = 'none';
+            });
+            
+            saveBtn.addEventListener('click', saveGame);
+            loadBtn.addEventListener('click', loadGame);
+            newGameBtn.addEventListener('click', resetGame);
+            startBtn.addEventListener('click', startGame);
+            
+            // Add click event to game board for shooting
+            gameBoard.addEventListener('click', handleShoot);
+        }
+
+        // Start the game (hide splash screen)
+        function startGame() {
+            splashElement.style.display = 'none';
+            gameContainer.style.display = 'block';
+        }
+
+        // Create pirates on the ships
+        function createShipPirates() {
+            // Clear existing pirates
+            ship1PiratesElement.innerHTML = '';
+            ship2PiratesElement.innerHTML = '';
+            gameState.players[1].pirates = [];
+            gameState.players[2].pirates = [];
+            
+            // Create 4 pirates for each ship
+            for (let i = 0; i < 4; i++) {
+                createPirateForShip(1, i);
+                createPirateForShip(2, i);
+            }
+        }
+
+        // Create a pirate for a specific ship
+        function createPirateForShip(playerNum, pirateIndex) {
+            const shipElement = document.getElementById(`ship${playerNum}`);
+            const piratesContainer = document.getElementById(`ship${playerNum}-pirates`);
+            
+            const pirate = document.createElement('div');
+            pirate.className = 'ship-pirate';
+            pirate.id = `ship${playerNum}-pirate${pirateIndex}`;
+            
+            // Add the realistic pirate graphic
+            const pirateGraphic = document.createElement('div');
+            pirateGraphic.className = 'pirate-graphic';
+            pirate.appendChild(pirateGraphic);
+            
+            // Position pirate on the ship (distributed around the ship)
+            const positions = [
+                { left: '20%', top: '30%' },
+                { left: '60%', top: '20%' },
+                { left: '40%', top: '60%' },
+                { left: '80%', top: '50%' }
+            ];
+            
+            pirate.style.left = positions[pirateIndex].left;
+            pirate.style.top = positions[pirateIndex].top;
+            
+            piratesContainer.appendChild(pirate);
+            
+            // Store pirate data
+            gameState.players[playerNum].pirates.push({
+                id: `ship${playerNum}-pirate${pirateIndex}`,
+                reward: Math.random() > 0.5 ? 'cannon' : 'treasure',
+                active: true
+            });
+        }
+
+        // Start the timer for the current turn
+        function startTimer() {
+            clearInterval(gameState.timerInterval);
+            gameState.timer = 20;
+            updateTimerDisplay();
+            
+            gameState.timerInterval = setInterval(() => {
+                gameState.timer--;
+                updateTimerDisplay();
+                
+                if (gameState.timer <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    showMessage("Time's Up!", "You took too long! Your turn is skipped.");
+                    switchPlayer();
+                    loadQuestion();
+                }
+            }, 1000);
+        }
+
+        // Update the timer display
+        function updateTimerDisplay() {
+            timerElement.textContent = `Time: ${gameState.timer}s`;
+            
+            // Change color when time is running out
+            if (gameState.timer <= 5) {
+                timerElement.style.color = '#ff0000';
+            } else if (gameState.timer <= 10) {
+                timerElement.style.color = '#ff9900';
+            } else {
+                timerElement.style.color = '#ffcc00';
+            }
+        }
+
+        // Load a new question
+        function loadQuestion() {
+            const question = gameState.questions[gameState.currentLevel - 1];
+            sentenceElement.textContent = question.sentence;
+            gameState.selectedPunctuation = null;
+            gameState.canShoot = false;
+            
+            // Clear selected punctuation
+            document.querySelectorAll('.punctuation-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            submitBtn.disabled = true;
+            gameBoard.style.cursor = 'default';
+            
+            // Start the timer for the new question
+            startTimer();
+        }
+
+        // Check if the answer is correct
+        function checkAnswer() {
+            clearInterval(gameState.timerInterval);
+            
+            if (!gameState.selectedPunctuation) {
+                alert('Please select a punctuation mark!');
+                startTimer();
+                return;
+            }
+            
+            const question = gameState.questions[gameState.currentLevel - 1];
+            const isCorrect = gameState.selectedPunctuation === question.answer;
+            
+            if (isCorrect) {
+                // Update player stats
+                const player = gameState.players[gameState.currentPlayer];
+                player.correctAnswers++;
+                
+                // Check for level up
+                if (player.correctAnswers % 3 === 0) {
+                    awardTreasure();
+                }
+                
+                // Check for additional ship
+                if (player.correctAnswers % 10 === 0) {
+                    player.ships++;
+                    showMessage("New Ship!", "You've earned an additional pirate ship!");
+                }
+                
+                // Check for additional cannon
+                if (player.correctAnswers % 5 === 0) {
+                    player.cannons++;
+                    player.damage++;
+                    showMessage("New Cannon!", "You've earned an additional cannon! Your damage has increased.");
+                }
+                
+                // Update level
+                gameState.currentLevel++;
+                if (gameState.currentLevel > gameState.questions.length) {
+                    gameState.currentLevel = 1; // Loop back to beginning
+                }
+                
+                // Enable shooting
+                gameState.canShoot = true;
+                showMessage("Correct!", "Click anywhere on the ocean to launch your cannon at the pirate ship!");
+                gameBoard.style.cursor = 'crosshair';
+            } else {
+                showMessage("Incorrect!", "Try again on your next turn.");
+                switchPlayer();
+                loadQuestion();
+            }
+            
+            updateUI();
+        }
+
+        // Handle shooting the cannon
+        function handleShoot(e) {
+            if (!gameState.canShoot) return;
+            
+            const rect = gameBoard.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Create cannonball
+            const cannonball = document.createElement('div');
+            cannonball.className = 'cannonball';
+            cannonball.style.left = `${x}px`;
+            cannonball.style.top = `${y}px`;
+            gameBoard.appendChild(cannonball);
+            
+            // Check if we hit a pirate on the opponent's ship
+            const opponentPlayer = gameState.currentPlayer === 1 ? 2 : 1;
+            let hitPirate = false;
+            let pirateHit = null;
+            
+            for (const pirate of gameState.players[opponentPlayer].pirates) {
+                if (!pirate.active) continue;
+                
+                const pirateElement = document.getElementById(pirate.id);
+                if (!pirateElement) continue;
+                
+                // Get the absolute position of the pirate
+                const pirateRect = pirateElement.getBoundingClientRect();
+                const pirateX = pirateRect.left - rect.left + pirateRect.width / 2;
+                const pirateY = pirateRect.top - rect.top + pirateRect.height / 2;
+                
+                const distance = Math.sqrt(Math.pow(x - pirateX, 2) + Math.pow(y - pirateY, 2));
+                
+                if (distance < 25) { // Hit detection threshold for pirates
+                    hitPirate = true;
+                    pirateHit = pirate;
+                    break;
+                }
+            }
+            
+            if (hitPirate) {
+                // Animate towards the pirate
+                const pirateElement = document.getElementById(pirateHit.id);
+                const pirateRect = pirateElement.getBoundingClientRect();
+                const pirateX = pirateRect.left - rect.left + pirateRect.width / 2;
+                const pirateY = pirateRect.top - rect.top + pirateRect.height / 2;
+                
+                const dx = pirateX - x;
+                const dy = pirateY - y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const duration = Math.min(1500, distance * 5);
+                
+                cannonball.style.transition = `all ${duration}ms linear`;
+                setTimeout(() => {
+                    cannonball.style.left = `${pirateX}px`;
+                    cannonball.style.top = `${pirateY}px`;
+                }, 10);
+                
+                // Handle pirate hit
+                setTimeout(() => {
+                    // Remove cannonball
+                    cannonball.remove();
+                    
+                    // Remove pirate
+                    pirateElement.remove();
+                    pirateHit.active = false;
+                    
+                    // Award player
+                    const player = gameState.players[gameState.currentPlayer];
+                    if (pirateHit.reward === 'cannon') {
+                        player.cannons++;
+                        player.damage++;
+                        showMessage("Pirate Hit!", "You hit a dancing pirate and earned an extra cannon! Your damage has increased.");
+                    } else {
+                        // Award a random treasure
+                        const treasureIndex = Math.floor(Math.random() * gameState.treasures.length);
+                        const treasure = gameState.treasures[treasureIndex];
+                        player.treasures++;
+                        player.foundTreasures.push(treasure);
+                        updateTreasureDisplay(gameState.currentPlayer);
+                        showMessage("Pirate Hit!", `You hit a dancing pirate and found ${treasure}!`);
+                    }
+                    
+                    updateUI();
+                    
+                    // Switch player
+                    switchPlayer();
+                    loadQuestion();
+                    gameBoard.style.cursor = 'default';
+                }, duration + 100);
+            } else {
+                // Check if we hit the opponent's ship
+                const opponentShip = document.querySelector(`.ship.player${opponentPlayer}`);
+                const shipRect = opponentShip.getBoundingClientRect();
+                const boardRect = gameBoard.getBoundingClientRect();
+                
+                const shipX = shipRect.left - boardRect.left + shipRect.width / 2;
+                const shipY = shipRect.top - boardRect.top + shipRect.height / 2;
+                
+                // Animate towards the ship
+                const dx = shipX - x;
+                const dy = shipY - y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                const duration = Math.min(2000, distance * 5);
+                
+                cannonball.style.transition = `all ${duration}ms linear`;
+                setTimeout(() => {
+                    cannonball.style.left = `${shipX}px`;
+                    cannonball.style.top = `${shipY}px`;
+                }, 10);
+                
+                // Check if hit opponent's ship
+                setTimeout(() => {
+                    const hitDistance = Math.sqrt(Math.pow(x - shipX, 2) + Math.pow(y - shipY, 2));
+                    
+                    if (hitDistance < 100) { // Hit detection threshold
+                        // Apply damage
+                        const player = gameState.players[gameState.currentPlayer];
+                        const opponent = gameState.players[opponentPlayer];
+                        
+                        opponent.health -= player.damage;
+                        
+                        // Update health bar
+                        const healthFill = opponentPlayer === 1 ? health1 : health2;
+                        const healthPercent = (opponent.health / 15) * 100;
+                        healthFill.style.width = `${healthPercent}%`;
+                        
+                        if (opponent.health <= 0) {
+                            showMessage("Victory!", `Player ${gameState.currentPlayer} has sunk Player ${opponentPlayer}'s ship!`);
+                            // Reset health for new round
+                            opponent.health = 15;
+                            healthFill.style.width = '100%';
+                        } else {
+                            showMessage("Hit!", `You hit Player ${opponentPlayer}'s ship for ${player.damage} damage!`);
+                        }
+                    } else {
+                        showMessage("Miss!", "Your cannonball missed the target.");
+                    }
+                    
+                    // Remove cannonball after animation
+                    cannonball.remove();
+                    
+                    // Switch player
+                    switchPlayer();
+                    loadQuestion();
+                    gameBoard.style.cursor = 'default';
+                }, duration + 100);
+            }
+        }
+
+        // Award treasure to current player
+        function awardTreasure() {
+            const player = gameState.players[gameState.currentPlayer];
+            player.treasures++;
+            
+            // Select random treasure
+            const treasureIndex = Math.floor(Math.random() * gameState.treasures.length);
+            const treasure = gameState.treasures[treasureIndex];
+            
+            // Add to player's found treasures
+            player.foundTreasures.push(treasure);
+            
+            // Check for special treasures
+            if (treasure === "⚓") {
+                player.ships++;
+                showMessage("Special Treasure!", "You found an additional pirate ship!");
+            } else if (treasure === "🔫") {
+                player.cannons++;
+                player.damage++;
+                showMessage("Special Treasure!", "You found an additional cannon! Your damage has increased.");
+            } else {
+                showMessage("Treasure Found!", `You found ${treasure}!`);
+            }
+            
+            // Update treasure display
+            updateTreasureDisplay(gameState.currentPlayer);
+        }
+
+        // Update treasure display for a player
+        function updateTreasureDisplay(playerNum) {
+            const player = gameState.players[playerNum];
+            const treasureList = document.getElementById(`p${playerNum}-treasure-list`);
+            
+            treasureList.innerHTML = '';
+            
+            player.foundTreasures.forEach(treasure => {
+                const treasureItem = document.createElement('div');
+                treasureItem.className = 'treasure-item';
+                treasureItem.textContent = treasure;
+                treasureList.appendChild(treasureItem);
+            });
+        }
+
+        // Switch to the other player
+        function switchPlayer() {
+            gameState.currentPlayer = gameState.currentPlayer === 1 ? 2 : 1;
+            updateUI();
+        }
+
+        // Update the UI with current game state
+        function updateUI() {
+            // Update player turn indicators
+            playerTurnElements.forEach((element, index) => {
+                const playerNum = index + 1;
+                if (playerNum === gameState.currentPlayer) {
+                    element.textContent = "Current Turn";
+                    element.style.background = "#ffcc00";
+                    element.style.color = "#000";
+                } else {
+                    element.textContent = "Waiting";
+                    element.style.background = "#7f8c8d";
+                    element.style.color = "#fff";
+                }
+            });
+            
+            // Update player 1 stats
+            const player1 = gameState.players[1];
+            p1Level.textContent = gameState.currentLevel;
+            p1Correct.textContent = player1.correctAnswers;
+            p1Ships.textContent = player1.ships;
+            p1Cannons.textContent = player1.cannons;
+            p1Treasures.textContent = player1.treasures;
+            p1Damage.textContent = player1.damage;
+            
+            // Update player 2 stats
+            const player2 = gameState.players[2];
+            p2Level.textContent = gameState.currentLevel;
+            p2Correct.textContent = player2.correctAnswers;
+            p2Ships.textContent = player2.ships;
+            p2Cannons.textContent = player2.cannons;
+            p2Treasures.textContent = player2.treasures;
+            p2Damage.textContent = player2.damage;
+        }
+
+        // Show message popup
+        function showMessage(title, text) {
+            messageTitle.textContent = title;
+            messageText.textContent = text;
+            messageElement.style.display = 'block';
+        }
+
+        // Save game to localStorage
+        function saveGame() {
+            localStorage.setItem('punctuationPirates', JSON.stringify(gameState));
+            showMessage("Game Saved", "Your progress has been saved!");
+        }
+
+        // Load game from localStorage
+        function loadGame() {
+            const savedGame = localStorage.getItem('punctuationPirates');
+            if (savedGame) {
+                const parsedGame = JSON.parse(savedGame);
+                Object.assign(gameState, parsedGame);
+                updateUI();
+                loadQuestion();
+                
+                // Update health bars
+                health1.style.width = `${(gameState.players[1].health / 15) * 100}%`;
+                health2.style.width = `${(gameState.players[2].health / 15) * 100}%`;
+                
+                // Update treasure displays
+                updateTreasureDisplay(1);
+                updateTreasureDisplay(2);
+                
+                // Recreate ship pirates
+                createShipPirates();
+                
+                showMessage("Game Loaded", "Your saved game has been loaded!");
+            } else {
+                showMessage("No Saved Game", "No saved game found. Start a new game!");
+            }
+        }
+
+        // Reset the game
+        function resetGame() {
+            if (confirm("Are you sure you want to start a new game? All progress will be lost.")) {
+                // Reset game state
+                gameState.currentPlayer = 1;
+                gameState.players[1] = {
+                    level: 1,
+                    correctAnswers: 0,
+                    ships: 1,
+                    cannons: 1,
+                    treasures: 0,
+                    damage: 1,
+                    health: 15,
+                    pirates: [],
+                    foundTreasures: []
+                };
+                gameState.players[2] = {
+                    level: 1,
+                    correctAnswers: 0,
+                    ships: 1,
+                    cannons: 1,
+                    treasures: 0,
+                    damage: 1,
+                    health: 15,
+                    pirates: [],
+                    foundTreasures: []
+                };
+                gameState.currentLevel = 1;
+                gameState.selectedPunctuation = null;
+                gameState.canShoot = false;
+                
+                // Reset health bars
+                health1.style.width = '100%';
+                health2.style.width = '100%';
+                
+                // Reset treasure displays
+                updateTreasureDisplay(1);
+                updateTreasureDisplay(2);
+                
+                // Recreate ship pirates
+                createShipPirates();
+                
+                updateUI();
+                loadQuestion();
+                showMessage("New Game", "A new game has started! Good luck!");
+            }
+        }
+
+        // Initialize the game when the page loads
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
